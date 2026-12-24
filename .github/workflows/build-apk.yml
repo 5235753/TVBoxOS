@@ -29,6 +29,9 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0" >/dev/null
 
+      - name: Write local.properties
+        run: echo "sdk.dir=$HOME/android-sdk" > local.properties
+
       - run: chmod +x ./gradlew
 
       - run: ./gradlew assembleDebug --no-daemon
